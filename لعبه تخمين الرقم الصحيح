@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة تخمين الرقم</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .message {
+            font-size: 20px;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>لعبة تخمين الرقم</h1>
+    <p>اختر رقم من 1 إلى 100 وحاول تخمينه!</p>
+
+    <input type="number" id="guess" placeholder="أدخل رقمك هنا">
+    <button onclick="checkGuess()">تخمين</button>
+
+    <p class="message" id="message"></p>
+
+    <script>
+        const randomNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+
+        function checkGuess() {
+            const guess = document.getElementById("guess").value;
+            const message = document.getElementById("message");
+            attempts++;
+
+            if (guess < randomNumber) {
+                message.innerText = "الرقم أكبر من ذلك!";
+            } else if (guess > randomNumber) {
+                message.innerText = "الرقم أصغر من ذلك!";
+            } else {
+                message.innerText = `مبروك! لقد خمّنت الرقم الصحيح (${randomNumber}) بعد ${attempts} محاولات.`;
+            }
+        }
+    </script>
+</body>
+</html>
